@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextStep AI — Placement & Career Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<!-- LOGIN -->
+  <div id="login-gate" class="login-gate">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-badge">NS</div>
+        <div>
+          <h2>NextStep AI</h2>
+          <p class="brand-sub">Sign in to open your placement workspace</p>
+        </div>
+      </div>
+
+      <form id="gate-login-form">
+        <label for="gate-email">Email or Roll ID</label>
+        <input type="email" id="gate-email" placeholder="student@example.com" required />
+
+        <label for="gate-password">Password</label>
+        <input type="password" id="gate-password" placeholder="Enter your password" required />
+
+        <label for="gate-track">Primary Target Track (Optional)</label>
+        <input type="text" id="gate-track" placeholder="e.g., Firmware, SDE, or Core ECE" />
+
+        <div class="gate-actions">
+          <button type="submit" class="btn-green">Continue to App</button>
+          <button type="button" class="btn-secondary" id="demo-login-btn">Quick Demo Sign In</button>
+        </div>
+        <p id="gate-error" class="error-note" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <div class="brand-box">
+          <div class="brand-badge">NS</div>
+          <div class="brand-text">
+            <h2>NextStep AI</h2>
+            <p class="brand-sub">Placement Hub</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="sidebar-toggle"
+          class="icon-toggle-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="true"
+          title="Toggle menu"
+        >
+          ☰
+        </button>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button type="button" class="nav-item active" data-target="home">
+          <span class="nav-icon">⌂</span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button type="button" class="nav-item" data-target="resume">
+          <span class="nav-icon">📄</span>
+          <span class="nav-label">Resume Scan</span>
+        </button>
+        <button type="button" class="nav-item" data-target="roadmap">
+          <span class="nav-icon">🗺</span>
+          <span class="nav-label">Roadmap</span>
+        </button>
+        <button type="button" class="nav-item" data-target="mock">
+          <span class="nav-icon">🎙</span>
+          <span class="nav-label">Mock</span>
+        </button>
+        <button type="button" class="nav-item" data-target="settings">
+          <span class="nav-icon">⚙</span>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="library-card">
+        <p class="library-title">Active Track</p>
+        <p class="library-desc">Placement Prep • Mock Mode</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="page-title">Home</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="profile-chip">
+            <img src="https://thumbs.dreamstime.com/b/flat-icon-design-student-profile-educational-use-student-profile-flat-icon-359934830.jpg?w=768" alt="Student profile avatar" class="avatar-img" />
+            <span id="student-label">Guest Student</span>
+          </div>
+          <button type="button" class="btn-secondary btn-sm" id="topbar-logout-btn">Sign Out</button>
+        </div>
+      </header>
+
+      <!-- DEFAULT VIEW: HOME -->
+      <section id="home" class="tab-view active">
+        <div class="hero-banner">
+          <img src="https://sereinspaces.com/images/blog/modern%20office%20design/modern-office-interior-1.png" alt="Workspace desk with laptop and notes" class="hero-thumb" />
+          <div class="hero-copy">
+            <span class="pill-tag">Placement Hub</span>
+            <h2>Track your readiness in one place</h2>
+            <p>Jump into Resume Scan, Roadmap, or Mock interviews whenever you are ready.</p>
+          </div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="tile">
+            <span class="tile-label">Resume ATS Score</span>
+            <strong class="tile-num" id="dash-ats-score">78 / 100</strong>
+            <span class="tile-meta">Latest scan</span>
+          </div>
+          <div class="tile">
+            <span class="tile-label">Mock Sessions</span>
+            <strong class="tile-num" id="dash-mock-count">4 Completed</strong>
+            <span class="tile-meta">Avg score: 8.2 / 10</span>
+          </div>
+          <div class="tile">
+            <span class="tile-label">Roadmap Progress</span>
+            <strong class="tile-num">65%</strong>
+            <span class="tile-meta">Current plan</span>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Prep Checklist</h3>
+          <ul class="task-list" id="action-list">
+            <li><input type="checkbox" checked /> <span>Run an ATS check on your latest resume</span></li>
+            <li><input type="checkbox" /> <span>Complete a timed mock interview round</span></li>
+            <li><input type="checkbox" /> <span>Update login & profile details in Settings</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- RESUME SCAN -->
+      <section id="resume" class="tab-view">
+        <div class="split-grid">
+          <div class="panel-card">
+            <div class="card-banner-row">
+              <img src="assets/resume-doc.jpg" alt="Resume document preview" class="mini-cover" />
+              <div>
+                <h3>Resume Scan</h3>
+                <p class="muted-text">Upload your resume and paste a job description.</p>
+              </div>
+            </div>
+
+            <form id="resume-form">
+              <label for="resume-file">Resume File (PDF / DOCX)</label>
+              <input type="file" id="resume-file" accept=".pdf,.doc,.docx" required />
+
+              <label for="job-desc">Job Description / Key Requirements</label>
+              <textarea id="job-desc" rows="6" placeholder="Paste target role requirements here..." required></textarea>
+
+              <button type="submit" class="btn-green" id="analyze-btn">Run Resume Scan</button>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h3>Scan Summary</h3>
+            <div id="resume-output" class="placeholder-copy">
+              Submit a resume and job description to see your match score and missing keywords.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROADMAP -->
+      <section id="roadmap" class="tab-view">
+        <div class="panel-card">
+          <h3>Roadmap</h3>
+          <form id="roadmap-form" class="roadmap-form">
+            <input type="text" id="current-skills" placeholder="Current skills (e.g., C, Python, DSA)" required />
+            <input type="text" id="target-domain" placeholder="Target role (e.g., Core / Backend)" required />
+            <select id="prep-weeks">
+              <option value="4">4 Weeks</option>
+              <option value="8" selected>8 Weeks</option>
+              <option value="12">12 Weeks</option>
+            </select>
+            <button type="submit" class="btn-green">Build Roadmap</button>
+          </form>
+        </div>
+
+        <div id="roadmap-output" class="roadmap-cards"></div>
+      </section>
+
+      <!-- MOCK -->
+      <section id="mock" class="tab-view">
+        <div class="panel-card toolbar-card">
+          <div class="coach-meta">
+            <img src="assets/interview-mic.jpg" alt="Interview practice microphone" class="mini-cover" />
+            <div>
+              <h3>Mock Interview</h3>
+              <p class="muted-text">Pick a track and start answering questions.</p>
+            </div>
+          </div>
+
+          <div class="controls-inline">
+            <select id="interview-role">
+              <option value="Software Development Engineer">Software Development Engineer (SDE)</option>
+              <option value="Embedded & VLSI Engineer">Embedded Systems & VLSI Engineer</option>
+              <option value="Data & AI Engineer">Data & AI Engineer</option>
+              <option value="HR & Behavioral Round">HR & Behavioral Round</option>
+            </select>
+            <button type="button" class="btn-green" id="start-interview-btn">Start Mock</button>
+          </div>
+        </div>
+
+        <div class="panel-card chat-card">
+          <div class="chat-feed" id="chat-box">
+            <div class="bubble bot">
+              Choose a role above and click <strong>Start Mock</strong> to begin.
+            </div>
+          </div>
+          <form class="chat-bar" id="chat-form">
+            <input type="text" id="chat-input" placeholder="Write your response..." disabled required />
+            <button type="submit" class="btn-green" id="send-chat-btn" disabled>Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- SETTINGS (USER LOGIN INFO & CREDENTIALS) -->
+      <section id="settings" class="tab-view">
+        <div class="split-grid">
+          <div class="panel-card">
+            <h3>User Login & Credentials</h3>
+            <p class="muted-text">Manage your sign-in details before connecting Django auth.</p>
+
+            <form id="login-settings-form">
+              <label for="login-email">Email or Roll ID</label>
+              <input type="email" id="login-email" placeholder="student@example.com" required />
+
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" placeholder="Enter password" required />
+
+              <div class="form-actions-row">
+                <button type="submit" class="btn-green" id="save-login-btn">Save Login Info</button>
+                <button type="button" class="btn-secondary" id="clear-login-btn">Sign Out / Clear</button>
+              </div>
+              <p id="settings-status" class="status-note" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h3>Account & Placement Profile</h3>
+            <label for="display-name">Display Name</label>
+            <input type="text" id="display-name" placeholder="Your name" />
+
+            <label for="target-track">Primary Target Track</label>
+            <input type="text" id="target-track" placeholder="e.g., Firmware, SDE, or Core ECE" />
+
+            <div class="session-box">
+              <p><strong>Current Session Status:</strong> <span id="session-state-text">Not signed in</span></p>
+              <p><strong>Saved Identifier:</strong> <span id="saved-email-text">None</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
